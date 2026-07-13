@@ -1,0 +1,422 @@
+/* ===================================================================
+   RING SCHEDULE — design tokens
+   Canvas mat charcoal, chalk white, rope red, tape tan, corner colors.
+=================================================================== */
+:root {
+  --canvas: #1c1b19;
+  --canvas-alt: #242220;
+  --canvas-raised: #2c2a26;
+  --chalk: #ede8de;
+  --chalk-dim: #b8b2a4;
+  --rope-red: #c4362b;
+  --rope-red-dim: #7d241c;
+  --tape-tan: #c9a876;
+  --corner-blue: #3d6a97;
+  --corner-blue-dim: #2e4a6b;
+  --corner-gold: #c9a04a;
+  --corner-gold-dim: #8a6d2e;
+  --corner-red: #c4362b;
+  --corner-red-dim: #7d241c;
+  --line: #4a4640;
+  --line-soft: #35322c;
+
+  --font-display: "Anton", sans-serif;
+  --font-body: "Work Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--tape-tan);
+  outline-offset: 3px;
+}
+
+/* Canvas-tape signature strip */
+.tape-strip {
+  height: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--rope-red),
+    var(--rope-red) 18px,
+    var(--chalk) 18px,
+    var(--chalk) 36px
+  );
+}
+
+/* ===================== Masthead ===================== */
+.masthead {
+  padding: 56px 24px 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--line-soft);
+}
+.masthead-inner { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tape-tan);
+  margin: 0 0 14px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  margin: 0;
+  color: var(--chalk);
+}
+.wordmark span {
+  display: block;
+  color: var(--rope-red);
+  -webkit-text-stroke: 1px var(--chalk-dim);
+}
+
+.subhead {
+  font-size: 1.02rem;
+  color: var(--chalk-dim);
+  max-width: 480px;
+  margin: 18px auto 0;
+}
+
+/* ===================== Weight-class tabs ===================== */
+.weight-classes {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  background: var(--canvas-alt);
+  border-bottom: 1px solid var(--line-soft);
+  overflow-x: auto;
+}
+
+.class-tab {
+  flex: 1 1 0;
+  max-width: 220px;
+  min-width: 150px;
+  background: transparent;
+  border: none;
+  border-bottom: 4px solid transparent;
+  color: var(--chalk-dim);
+  padding: 18px 12px 14px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.class-tab:hover { background: var(--canvas-raised); color: var(--chalk); }
+
+.class-corner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+.corner-blue { background: var(--corner-blue); }
+.corner-gold { background: var(--corner-gold); }
+.corner-red { background: var(--corner-red); }
+
+.class-label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.class-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+}
+
+.class-tab.active { color: var(--chalk); background: var(--canvas-raised); }
+.class-tab.active[data-level="beginner"] { border-bottom-color: var(--corner-blue); }
+.class-tab.active[data-level="intermediate"] { border-bottom-color: var(--corner-gold); }
+.class-tab.active[data-level="advanced"] { border-bottom-color: var(--corner-red); }
+
+/* ===================== Level intro ===================== */
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.level-intro {
+  padding: 40px 0 8px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.level-intro .round-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--canvas);
+  background: var(--tape-tan);
+  padding: 5px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.level-intro h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.7rem;
+  margin: 0 0 6px;
+  letter-spacing: 0.02em;
+}
+.level-intro p { margin: 0; color: var(--chalk-dim); max-width: 640px; }
+
+@media (max-width: 560px) {
+  .level-intro { grid-template-columns: 1fr; }
+}
+
+/* ===================== Scorecard (weekly progress) ===================== */
+.scorecard {
+  margin: 28px 0 8px;
+  padding: 18px 20px;
+  background: var(--canvas-alt);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.score-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--ring-color, var(--tape-tan)) calc(var(--pct, 0) * 1%), var(--line-soft) 0);
+  transition: background 0.35s ease;
+}
+.score-ring::after {
+  content: "";
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--canvas-alt);
+}
+.score-ring-label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.score-ring-wrap { position: relative; display: grid; place-items: center; }
+
+.score-text .score-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tape-tan);
+  margin: 0 0 4px;
+}
+.score-text .score-detail { margin: 0; color: var(--chalk-dim); font-size: 0.92rem; }
+
+.reset-week {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--chalk-dim);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.reset-week:hover { border-color: var(--rope-red); color: var(--chalk); }
+
+/* ===================== Fight card (7 day rounds) ===================== */
+.fight-card {
+  display: grid;
+  gap: 12px;
+  padding: 24px 0 8px;
+}
+
+.round-card {
+  background: var(--canvas-alt);
+  border: 1px solid var(--line-soft);
+  border-left: 4px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  transition: border-left-color 0.15s ease, opacity 0.15s ease;
+}
+.round-card[data-rest="true"] { opacity: 0.82; }
+
+.round-card.is-done {
+  border-left-color: var(--tape-tan);
+}
+
+.round-meta {
+  text-align: left;
+}
+.round-number {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--tape-tan);
+  text-transform: uppercase;
+  margin: 0 0 2px;
+}
+.round-day {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.round-body h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.round-body .round-type {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+  margin: 0 0 10px;
+}
+.round-body ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--chalk-dim);
+  font-size: 0.92rem;
+}
+.round-body li { margin-bottom: 3px; }
+.round-duration {
+  font-family: var(--font-mono);
+  color: var(--tape-tan);
+}
+
+.round-check {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+}
+.stamp-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s ease;
+}
+.stamp-btn:hover { border-color: var(--tape-tan); }
+.stamp-btn.checked {
+  border-color: var(--rope-red);
+  background: var(--rope-red);
+  color: var(--chalk);
+  transform: rotate(-8deg);
+}
+.stamp-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+}
+
+@media (max-width: 620px) {
+  .round-card { grid-template-columns: 1fr auto; }
+  .round-meta { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; }
+}
+
+/* ===================== Notes corner ===================== */
+.notes-corner {
+  margin: 32px 0 48px;
+  padding: 18px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--canvas-alt);
+}
+.notes-corner h3 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tape-tan);
+  margin: 0 0 10px;
+}
+.notes-corner p { color: var(--chalk-dim); margin: 0 0 8px; font-size: 0.94rem; }
+.notes-corner p:last-child { margin-bottom: 0; }
+
+/* ===================== Footer ===================== */
+.gym-rules {
+  border-top: 1px solid var(--line-soft);
+  background: var(--canvas-alt);
+  padding: 32px 24px 40px;
+}
+.gym-rules-inner { max-width: 720px; margin: 0 auto; }
+.rule-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 1.2rem;
+  color: var(--rope-red);
+  margin: 0 0 12px;
+}
+.gym-rules ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--chalk-dim);
+  font-size: 0.92rem;
+}
+.gym-rules li { margin-bottom: 6px; }
+.disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--line);
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
+}
