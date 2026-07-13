@@ -209,3 +209,298 @@ document.querySelectorAll(".class-tab").forEach((tab) => {
 });
 
 renderAll(activeLevel);
+
+/* ===================================================================
+   REVISION 2 — Move Library + Weekly Planner
+=================================================================== */
+
+const MOVES = [
+  { id: "jab", name: "Jab", cat: "Punches", motion: "jab", desc: "Lead hand snaps straight out and back — the range-finder for everything else." },
+  { id: "cross", name: "Cross", cat: "Punches", motion: "cross", desc: "Rear hand drives straight through with a hip and shoulder turn." },
+  { id: "hookLead", name: "Lead Hook", cat: "Punches", motion: "hookLead", desc: "Lead arm sweeps in a tight horizontal arc, elbow up." },
+  { id: "hookRear", name: "Rear Hook", cat: "Punches", motion: "hookRear", desc: "Rear arm sweeps in behind the turn of the hips." },
+  { id: "uppercutLead", name: "Lead Uppercut", cat: "Punches", motion: "uppercut", desc: "Short punch that drives upward through the centre line." },
+  { id: "uppercutRear", name: "Rear Uppercut", cat: "Punches", motion: "uppercut", desc: "Rear-hand uppercut, loaded off the back leg." },
+  { id: "jabcross", name: "Jab–Cross", cat: "Punches", motion: "jabcross", desc: "The 1-2 — the most-used combination in boxing." },
+  { id: "combo3", name: "Jab–Cross–Hook", cat: "Punches", motion: "combo3", desc: "The classic 1-2-3, adding a hook off the cross." },
+  { id: "bodyJab", name: "Body Jab", cat: "Punches", motion: "jab", desc: "Same mechanics as the jab, aimed low to the body." },
+  { id: "bodyCross", name: "Body Cross", cat: "Punches", motion: "cross", desc: "Cross thrown with bent knees to change levels to the body." },
+
+  { id: "slip", name: "Slip", cat: "Defense", motion: "slip", desc: "Small head movement off the centre line to avoid a straight punch." },
+  { id: "weave", name: "Roll / Weave", cat: "Defense", motion: "weave", desc: "Duck under a hook in a smooth U-shape, come up on the far side." },
+  { id: "parry", name: "Parry", cat: "Defense", motion: "parry", desc: "Deflect an incoming straight punch with a small hand redirect." },
+  { id: "guardBlock", name: "High Guard Block", cat: "Defense", motion: "block", desc: "Hands up, elbows in — absorb punches on the gloves and forearms." },
+  { id: "pullback", name: "Pull Counter", cat: "Defense", motion: "pullback", desc: "Lean back out of range, then return to punch." },
+  { id: "duck", name: "Duck", cat: "Defense", motion: "duck", desc: "Bend the knees to drop the head straight down and under." },
+
+  { id: "stepForward", name: "Step Forward", cat: "Footwork", motion: "stepForward", desc: "Lead foot steps first, rear foot follows — close distance." },
+  { id: "stepBack", name: "Step Back", cat: "Footwork", motion: "stepBack", desc: "Rear foot steps first, lead foot follows — create distance." },
+  { id: "pivot", name: "Pivot", cat: "Footwork", motion: "pivot", desc: "Turn on the lead foot to change the angle on an opponent." },
+  { id: "shuffle", name: "Lateral Shuffle", cat: "Footwork", motion: "shuffle", desc: "Small side-to-side steps, staying balanced and square." },
+  { id: "circleOut", name: "Circle Out", cat: "Footwork", motion: "circle", desc: "Move on a curved path to exit the corner or ropes." },
+
+  { id: "skipRope", name: "Skip Rope", cat: "Conditioning", motion: "skip", desc: "Classic jump rope work for rhythm, calves, and timing." },
+  { id: "shadowRound", name: "Shadowboxing Round", cat: "Conditioning", motion: "shadow", desc: "Full round of shadowboxing — combos, movement, defense, at pace." },
+  { id: "sprintInterval", name: "Sprint Interval", cat: "Conditioning", motion: "sprint", desc: "Short, hard sprint efforts with rest between." },
+  { id: "burpees", name: "Burpees", cat: "Conditioning", motion: "burpee", desc: "Full-body conditioning move — squat, plank, jump." },
+  { id: "mountainClimbers", name: "Mountain Climbers", cat: "Conditioning", motion: "climber", desc: "Alternating knee drive from a plank position." },
+  { id: "jumpSquats", name: "Jump Squats", cat: "Conditioning", motion: "jumpSquat", desc: "Explosive squat-to-jump for leg power and conditioning." },
+
+  { id: "plank", name: "Plank Hold", cat: "Core & Strength", motion: "plank", desc: "Isometric core hold — straight line from shoulders to heels." },
+  { id: "russianTwist", name: "Russian Twist", cat: "Core & Strength", motion: "twist", desc: "Seated rotation to build the core used in punching power." },
+  { id: "pushup", name: "Push-Up", cat: "Core & Strength", motion: "pushup", desc: "Standard push-up for chest, shoulders, and triceps." },
+  { id: "medBallSlam", name: "Medicine Ball Slam", cat: "Core & Strength", motion: "slam", desc: "Overhead slam for explosive core and shoulder power." },
+];
+
+const CATEGORIES = ["All", "Punches", "Defense", "Footwork", "Conditioning", "Core & Strength"];
+const DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const PLANNER_KEY = "ring-schedule-planner-v1";
+
+let plan = loadPlan();
+let libraryFilter = "All";
+let libraryQuery = "";
+let activeSection = "programs";
+let pickerDay = null;
+
+function loadPlan() {
+  try {
+    const raw = localStorage.getItem(PLANNER_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    DAYS_OF_WEEK.forEach((d) => { if (!parsed[d]) parsed[d] = []; });
+    return parsed;
+  } catch (e) {
+    const empty = {};
+    DAYS_OF_WEEK.forEach((d) => { empty[d] = []; });
+    return empty;
+  }
+}
+
+function savePlan() {
+  try { localStorage.setItem(PLANNER_KEY, JSON.stringify(plan)); } catch (e) { /* ignore */ }
+}
+
+function moveById(id) { return MOVES.find((m) => m.id === id); }
+
+/** Shared looping stick-figure SVG, animated via CSS based on data-motion on the wrapper. */
+function stickFigureSVG(motion) {
+  return `
+    <svg class="move-icon" data-motion="${motion}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g class="fig-group">
+        <circle class="fig-head" cx="50" cy="18" r="7"></circle>
+        <line class="fig-torso" x1="50" y1="25" x2="50" y2="58"></line>
+        <line class="fig-legL" style="transform-origin:46px 58px" x1="46" y1="58" x2="38" y2="90"></line>
+        <line class="fig-legR" style="transform-origin:54px 58px" x1="54" y1="58" x2="62" y2="90"></line>
+        <line class="fig-armL" style="transform-origin:42px 32px" x1="42" y1="32" x2="24" y2="48"></line>
+        <line class="fig-armR" style="transform-origin:58px 32px" x1="58" y1="32" x2="76" y2="48"></line>
+      </g>
+    </svg>
+  `;
+}
+
+/* ---------- Section switching (Programs / Library / Planner) ---------- */
+document.querySelectorAll(".section-tab").forEach((tab) => {
+  tab.addEventListener("click", () => switchSection(tab.dataset.section));
+});
+
+function switchSection(section) {
+  activeSection = section;
+  document.querySelectorAll(".section-tab").forEach((t) => t.classList.toggle("active", t.dataset.section === section));
+  document.getElementById("section-programs").hidden = section !== "programs";
+  document.getElementById("section-library").hidden = section !== "library";
+  document.getElementById("section-planner").hidden = section !== "planner";
+  if (section === "library") renderLibrary();
+  if (section === "planner") renderPlanner();
+}
+
+/* ---------- Move Library ---------- */
+function renderLibraryFilters() {
+  const el = document.getElementById("library-filters");
+  el.innerHTML = CATEGORIES.map(
+    (c) => `<button class="filter-chip ${c === libraryFilter ? "active" : ""}" data-cat="${c}">${c}</button>`
+  ).join("");
+  el.querySelectorAll(".filter-chip").forEach((btn) => {
+    btn.addEventListener("click", () => { libraryFilter = btn.dataset.cat; renderLibrary(); });
+  });
+}
+
+function filteredMoves() {
+  return MOVES.filter((m) => {
+    const inCat = libraryFilter === "All" || m.cat === libraryFilter;
+    const inQuery = m.name.toLowerCase().includes(libraryQuery.toLowerCase());
+    return inCat && inQuery;
+  });
+}
+
+function renderLibrary() {
+  renderLibraryFilters();
+  const grid = document.getElementById("library-grid");
+  const moves = filteredMoves();
+  grid.innerHTML = moves
+    .map(
+      (m) => `
+      <article class="move-card">
+        <div class="move-icon-frame">${stickFigureSVG(m.motion)}</div>
+        <p class="move-cat">${m.cat}</p>
+        <h4>${m.name}</h4>
+        <p class="move-desc">${m.desc}</p>
+        <button class="move-add-btn" data-id="${m.id}">Add to plan</button>
+      </article>
+    `
+    )
+    .join("");
+
+  grid.querySelectorAll(".move-add-btn").forEach((btn) => {
+    btn.addEventListener("click", () => openPicker(null, btn.dataset.id));
+  });
+}
+
+/* ---------- Planner ---------- */
+function renderPlanner() {
+  const grid = document.getElementById("planner-grid");
+  grid.innerHTML = DAYS_OF_WEEK.map((day) => {
+    const items = plan[day] || [];
+    const list = items.length
+      ? items
+          .map((id, idx) => {
+            const m = moveById(id);
+            if (!m) return "";
+            return `
+              <div class="planner-item">
+                ${stickFigureSVG(m.motion)}
+                <span>${m.name}</span>
+                <button data-day="${day}" data-idx="${idx}" aria-label="Remove ${m.name}">✕</button>
+              </div>`;
+          })
+          .join("")
+      : `<p class="planner-empty">No drills yet</p>`;
+
+    return `
+      <div class="planner-day">
+        <h3>${day}</h3>
+        <div class="planner-list">${list}</div>
+        <button class="planner-add-btn" data-day="${day}">+ Add drill</button>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".planner-add-btn").forEach((btn) => {
+    btn.addEventListener("click", () => openPicker(btn.dataset.day, null));
+  });
+  grid.querySelectorAll(".planner-item button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      plan[btn.dataset.day].splice(Number(btn.dataset.idx), 1);
+      savePlan();
+      renderPlanner();
+    });
+  });
+}
+
+document.getElementById("clear-plan-btn").addEventListener("click", () => {
+  DAYS_OF_WEEK.forEach((d) => { plan[d] = []; });
+  savePlan();
+  renderPlanner();
+});
+
+/* ---------- Picker modal (used from Library "Add to plan" and Planner "+ Add drill") ---------- */
+const backdrop = document.getElementById("picker-backdrop");
+let pickerFilter = "All";
+
+function openPicker(day, presetMoveId) {
+  if (day) {
+    pickerDay = day;
+    document.getElementById("picker-day").textContent = day;
+    backdrop.hidden = false;
+    renderPickerFilters();
+    renderPickerList("");
+    document.getElementById("picker-search").value = "";
+    document.getElementById("picker-search").focus();
+  } else if (presetMoveId) {
+    // "Add to plan" from the library — ask which day via the same modal, pre-searched to this move.
+    pickerDay = null;
+    document.getElementById("picker-day").textContent = "choose a day";
+    backdrop.hidden = false;
+    renderPickerFilters();
+    document.getElementById("picker-search").value = moveById(presetMoveId).name;
+    renderDayPicker(presetMoveId);
+  }
+}
+
+function renderPickerFilters() {
+  const el = document.getElementById("picker-filters");
+  el.innerHTML = CATEGORIES.map(
+    (c) => `<button class="filter-chip ${c === pickerFilter ? "active" : ""}" data-cat="${c}">${c}</button>`
+  ).join("");
+  el.querySelectorAll(".filter-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pickerFilter = btn.dataset.cat;
+      renderPickerFilters();
+      renderPickerList(document.getElementById("picker-search").value);
+    });
+  });
+}
+
+function renderPickerList(query) {
+  const list = document.getElementById("picker-list");
+  const moves = MOVES.filter((m) => {
+    const inCat = pickerFilter === "All" || m.cat === pickerFilter;
+    const inQuery = m.name.toLowerCase().includes(query.toLowerCase());
+    return inCat && inQuery;
+  });
+  list.innerHTML = moves
+    .map(
+      (m) => `
+      <button class="picker-row" data-id="${m.id}">
+        ${stickFigureSVG(m.motion)}
+        <span class="picker-row-text"><strong>${m.name}</strong><small>${m.cat}</small></span>
+      </button>`
+    )
+    .join("");
+  list.querySelectorAll(".picker-row").forEach((row) => {
+    row.addEventListener("click", () => {
+      if (pickerDay) {
+        plan[pickerDay].push(row.dataset.id);
+        savePlan();
+        closePicker();
+        renderPlanner();
+      } else {
+        renderDayPicker(row.dataset.id);
+      }
+    });
+  });
+}
+
+function renderDayPicker(moveId) {
+  const list = document.getElementById("picker-list");
+  document.getElementById("picker-filters").innerHTML = "";
+  list.innerHTML = DAYS_OF_WEEK.map(
+    (day) => `<button class="picker-row" data-day="${day}"><span class="picker-row-text"><strong>${day}</strong></span></button>`
+  ).join("");
+  list.querySelectorAll(".picker-row").forEach((row) => {
+    row.addEventListener("click", () => {
+      plan[row.dataset.day].push(moveId);
+      savePlan();
+      closePicker();
+      if (activeSection === "planner") renderPlanner();
+    });
+  });
+}
+
+function closePicker() {
+  backdrop.hidden = true;
+  pickerDay = null;
+}
+
+document.getElementById("picker-close").addEventListener("click", closePicker);
+backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closePicker(); });
+document.getElementById("picker-search").addEventListener("input", (e) => renderPickerList(e.target.value));
+
+/* Library search box is added dynamically alongside the filter chips */
+(function addLibrarySearch() {
+  const section = document.getElementById("section-library");
+  const search = document.createElement("input");
+  search.className = "picker-search";
+  search.placeholder = "Search the move library…";
+  search.setAttribute("aria-label", "Search the move library");
+  section.insertBefore(search, document.getElementById("library-filters"));
+  search.addEventListener("input", (e) => { libraryQuery = e.target.value; renderLibrary(); });
+})();

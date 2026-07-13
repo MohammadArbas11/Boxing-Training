@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -16,47 +16,90 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <p class="eyebrow">Corner Programming — Est. Week One</p>
+    <p class="eyebrow">Corner Programming — Revision 2</p>
     <h1 class="wordmark">RING<span>SCHEDULE</span></h1>
     <p class="subhead">A weekly training card for every stage of the fighter's road — from first stance to fight-ready.</p>
   </div>
 </header>
 
-<nav class="weight-classes" aria-label="Choose training level">
-  <button class="class-tab" data-level="beginner">
-    <span class="class-corner corner-blue" aria-hidden="true"></span>
-    <span class="class-label">Beginner</span>
-    <span class="class-sub">Blue Corner</span>
-  </button>
-  <button class="class-tab" data-level="intermediate">
-    <span class="class-corner corner-gold" aria-hidden="true"></span>
-    <span class="class-label">Intermediate</span>
-    <span class="class-sub">Gold Corner</span>
-  </button>
-  <button class="class-tab" data-level="advanced">
-    <span class="class-corner corner-red" aria-hidden="true"></span>
-    <span class="class-label">Advanced</span>
-    <span class="class-sub">Red Corner</span>
-  </button>
+<nav class="section-nav" aria-label="Choose section">
+  <button class="section-tab active" data-section="programs">Programs</button>
+  <button class="section-tab" data-section="library">Move Library</button>
+  <button class="section-tab" data-section="planner">Plan My Week</button>
 </nav>
 
 <main>
-  <section class="level-intro" id="level-intro">
-    <!-- injected by app.js -->
+
+  <!-- ===================== PROGRAMS ===================== -->
+  <section class="app-section" id="section-programs">
+    <nav class="weight-classes" aria-label="Choose training level">
+      <button class="class-tab" data-level="beginner">
+        <span class="class-corner corner-blue" aria-hidden="true"></span>
+        <span class="class-label">Beginner</span>
+        <span class="class-sub">Blue Corner</span>
+      </button>
+      <button class="class-tab" data-level="intermediate">
+        <span class="class-corner corner-gold" aria-hidden="true"></span>
+        <span class="class-label">Intermediate</span>
+        <span class="class-sub">Gold Corner</span>
+      </button>
+      <button class="class-tab" data-level="advanced">
+        <span class="class-corner corner-red" aria-hidden="true"></span>
+        <span class="class-label">Advanced</span>
+        <span class="class-sub">Red Corner</span>
+      </button>
+    </nav>
+
+    <section class="level-intro" id="level-intro"><!-- injected by app.js --></section>
+    <section class="scorecard" id="scorecard" aria-label="Weekly progress"><!-- injected by app.js --></section>
+    <section class="fight-card" id="fight-card" aria-label="Weekly training rounds"><!-- injected by app.js --></section>
+    <section class="notes-corner" id="notes-corner"><!-- injected by app.js --></section>
   </section>
 
-  <section class="scorecard" id="scorecard" aria-label="Weekly progress">
-    <!-- injected by app.js -->
+  <!-- ===================== MOVE LIBRARY ===================== -->
+  <section class="app-section" id="section-library" hidden>
+    <div class="section-intro">
+      <span class="round-tag">Reference</span>
+      <div>
+        <h2>Move Library</h2>
+        <p>Every drill you can add to next week's plan, with a looping icon showing the movement pattern. Icons show shape and timing only — always learn the real form from a coach.</p>
+      </div>
+    </div>
+
+    <div class="filter-chips" id="library-filters" aria-label="Filter by category"></div>
+    <div class="move-grid" id="library-grid" aria-label="Exercise library"></div>
   </section>
 
-  <section class="fight-card" id="fight-card" aria-label="Weekly training rounds">
-    <!-- injected by app.js -->
+  <!-- ===================== PLAN MY WEEK ===================== -->
+  <section class="app-section" id="section-planner" hidden>
+    <div class="section-intro">
+      <span class="round-tag">Next Week</span>
+      <div>
+        <h2>Plan My Week</h2>
+        <p>Pick drills from the library for each day of next week. Your plan is saved in this browser, so it'll be here when you come back.</p>
+      </div>
+    </div>
+
+    <div class="planner-toolbar">
+      <button class="reset-week" id="clear-plan-btn">Clear Plan</button>
+    </div>
+
+    <div class="planner-grid" id="planner-grid" aria-label="Weekly planner"></div>
   </section>
 
-  <section class="notes-corner" id="notes-corner">
-    <!-- injected by app.js -->
-  </section>
 </main>
+
+<div class="picker-backdrop" id="picker-backdrop" hidden>
+  <div class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="picker-head">
+      <p id="picker-title">Add a drill — <span id="picker-day"></span></p>
+      <button class="picker-close" id="picker-close" aria-label="Close">✕</button>
+    </div>
+    <input class="picker-search" id="picker-search" type="text" placeholder="Search drills…">
+    <div class="filter-chips" id="picker-filters" aria-label="Filter by category"></div>
+    <div class="picker-list" id="picker-list" aria-label="Drill results"></div>
+  </div>
+</div>
 
 <footer class="gym-rules">
   <div class="gym-rules-inner">
@@ -71,6 +114,6 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Ring Schedule
+# Ring Schedule — Revision 2
 
 A weekly boxing training schedule, from beginner to advanced. Static site, no build step, no framework — just HTML, CSS, and JS.
 
@@ -6,11 +6,24 @@ A weekly boxing training schedule, from beginner to advanced. Static site, no bu
 
 ## What's inside
 
+Three sections, switchable from the top nav:
+
+**Programs**
 - **Three training levels** (Blue / Gold / Red corner): Beginner, Intermediate, Advanced
 - Each level has a full **Monday–Sunday weekly template** with workout type, duration, focus, and drills
 - **Progress tracking** — tap the stamp on any day to mark it complete. Saved in your browser (`localStorage`), so it's private to you and persists between visits
 - **Weekly scorecard** showing rounds completed vs. total training days
 - **Reset Week** button to clear progress and start a new week
+
+**Move Library** *(new in Revision 2)*
+- A reference set of ~30 drills across Punches, Defense, Footwork, Conditioning, and Core & Strength
+- Each drill has a small **looping animated icon** (a CSS-animated stick figure) showing the shape of the movement, plus a one-line explanation
+- Filter by category or search by name
+
+**Plan My Week** *(new in Revision 2)*
+- A 7-day planner — add any drill from the library to any day
+- Saved in your browser (`localStorage`), separate from the Programs progress
+- **Clear Plan** button to wipe it and start fresh
 
 ## File structure
 
